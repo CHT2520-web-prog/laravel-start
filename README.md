@@ -711,16 +711,21 @@ Route::patch('/films/{id}', [FilmController::class, 'update']);
 
 - Add an `update()` method in `FilmController`. This should:
   - You will need to add two parameters to the `update` method. The `$id` from the URL and the `$request` for the form data.
-  
-  ```php
-    public function update(Request $request, int $id)
-    {
-        // add your code in here
-    }
-  ```
-  - Use Eloquent to _find_ the correct film using the _id_ value. See how we used the static `findOrFail()` method when showing film details for a similar example or consult the documentation (https://laravel.com/docs/eloquent#retrieving-single-models) for advice.
+    - Use Eloquent to _find_ the correct film using the _id_ value. See how we used the static `findOrFail()` method when showing film details for a similar example or consult the documentation (https://laravel.com/docs/eloquent#retrieving-single-models) for advice.
   - Update the properties of this object using the values from the form and then call `save()` on the film object. Again, the documentation has examples (https://laravel.com/docs/eloquent#updates).
   - Redirect the user to the homepage.
+  ```php
+public function update(Request $request, int $id)
+    {
+        $film = Film::findOrFail($id);
+        $film->title = $request->title;
+        $film->year = $request->year;
+        $film->duration = $request->duration;
+        $film->save();
+        return redirect('/films');
+    }
+  ```
+
 
 ### Implementing Delete
 
@@ -737,6 +742,16 @@ Route::delete('/films/{id}', [FilmController::class, 'destroy']);
   - Call `delete()` on the film object. Again, the documentation has examples (https://laravel.com/docs/eloquent#deleting-models).
   - Redirect the user to the homepage.
 
+```php
+    public function destroy(Request $request, int $id)
+    {
+        $film = Film::findOrFail($id);
+        $title = $film->title;
+        $film->genres()->detach();
+        $film->delete();
+        return redirect('/films');
+    }
+```
 
 ## Improving the App
 - If the user doesn't put 'film' on the end of the URL, the Laravel welcome page is shown. How can you route the user to the `index()` method of `FilmController` instead?
