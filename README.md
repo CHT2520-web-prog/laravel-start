@@ -714,7 +714,8 @@ Route::patch('/films/{id}', [FilmController::class, 'update']);
     - Use Eloquent to _find_ the correct film using the _id_ value. See how we used the static `findOrFail()` method when showing film details for a similar example or consult the documentation (https://laravel.com/docs/eloquent#retrieving-single-models) for advice.
   - Update the properties of this object using the values from the form and then call `save()` on the film object. Again, the documentation has examples (https://laravel.com/docs/eloquent#updates).
   - Redirect the user to the homepage.
-  ```php
+
+```php
 public function update(Request $request, int $id)
     {
         $film = Film::findOrFail($id);
@@ -724,7 +725,7 @@ public function update(Request $request, int $id)
         $film->save();
         return redirect('/films');
     }
-  ```
+```
 
 
 ### Implementing Delete
